@@ -58,6 +58,14 @@ def test_hallucinate_is_an_identifier_not_a_keyword():
     assert tokenize("hallucinate")[0].type is TokenType.IDENTIFIER
 
 
+@pytest.mark.parametrize("name", ["value2", "_v2", "slop2"])
+def test_identifiers_may_contain_digits(name: str):
+    assert tokenize(name) == [
+        Token(TokenType.IDENTIFIER, name, None, 1),
+        Token(TokenType.EOF, "", None, 1),
+    ]
+
+
 def test_string_may_contain_em_dash_and_opening_quote():
     assert tokenize("“x — “y”")[0].literal == "x — “y"
 
