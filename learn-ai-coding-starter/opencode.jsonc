@@ -12,6 +12,9 @@
       }
     }
   },
+  "watcher": {
+    "ignore": ["logs/**"]
+  },
   "permissions": [
     // Shell commands require approval; the specific rules below are allowed.
     { "action": "shell", "resource": "*", "effect": "ask" },
