@@ -196,6 +196,13 @@ def test_runtime_type_errors(source: str, message: str):
     assert fails(source) == f"SlopLang runtime error at line 1: {message}"
 
 
+def test_hallucinate_accepts_any_number_of_arguments():
+    assert run("hallucinate()✨") == "\n"
+    assert run("hallucinate(1)✨") == "1\n"
+    assert run("hallucinate(1, “two”, ✅, ❌)✨") == "1 two ✅ ❌\n"
+    assert run("hallucinate(1 + 2, “x”)✨") == "3 x\n"
+
+
 def test_stringify_every_value_kind():
     source = """clanker f() { }
 hallucinate(0)✨
